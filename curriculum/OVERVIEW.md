@@ -38,4 +38,4 @@ Use the [original readings](READINGS.md) and revisit them with different example
 
 Each week has a specific artifact and criterion. Years 2–4 develop four-week projects: investigate, design, test, and decide. [ASSESSMENT](../docs/ASSESSMENT.md) defines human review. Financial goals are separate from graduation and never become individual quotas.
 
-The structured [plan.json](plan.json) is the source for generated guides and can be used without code. [Lesson 1](lessons/y1-w01.md) is ready to start today.
+The structured [plan.json](plan.json) is the source for generated guides and can be used without code. [Lesson 1](lessons/y1-w01.md) is ready to start today. For the visual journey, see [the four-year roadmap](../docs/ROADMAP.md); for a rendered chat preview, see [the sample lesson](../docs/SAMPLE-LESSON.md).

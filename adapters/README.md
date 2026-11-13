@@ -2,13 +2,13 @@
 
 You do not need all five. The educational content is the same; file reading and saving capabilities differ. Guides were checked against public documentation on **October 28, 2026**, Mexico City time. Interfaces, plans, terms, and access can change.
 
-| Platform | Included adaptation | What has NOT been tested |
-| --- | --- | --- |
-| [Grok Bot](grok-bot.md) | Instructions and files for one bot, manually loaded | Native template import or a connected account |
-| [Claude Project](claude-project.md) | Project instructions and knowledge documents | Your plan limits or chat persistence |
-| [ChatGPT Work](chatgpt-work.md) | Project sources or an available local folder | Your account, permissions, or mode availability |
-| [Pi](pi.md) | AGENTS.md and a local session prompt | An actual model/provider run |
-| [Hermes](hermes.md) | AGENTS.md context from the repository folder | Actual runtime, connectors, models, or gateway |
+| Platform | Best for | Included adaptation | What has NOT been tested |
+| --- | --- | --- | --- |
+| [Grok Bot](grok-bot.md) | Families already using Grok; one manually loaded bot | Instructions and files for one bot, manually loaded | Native template import or a connected account |
+| [Claude Project](claude-project.md) | Step-by-step project setup with starter upload | Project instructions and knowledge documents | Your plan limits or chat persistence |
+| [ChatGPT Work](chatgpt-work.md) | ChatGPT users who prefer project sources or a local folder | Project sources or an available local folder | Your account, permissions, or mode availability |
+| [Pi](pi.md) | Lightweight local session prompt | AGENTS.md and a local session prompt | An actual model/provider run |
+| [Hermes](hermes.md) | Running from this repository folder as working context | AGENTS.md context from the repository folder | Actual runtime, connectors, models, or gateway |
 
 Kits are folders and Markdown, **not plugins, API integrations, or official importers**. The repository builds verifiable bundles; it does not promise automatic account installation. Before use with a minor, an adult verifies provider eligibility, permissions, and data handling.
 
