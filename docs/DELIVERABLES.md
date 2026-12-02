@@ -57,7 +57,12 @@ id,date,category,amount,currency,usd_per_unit,mode,evidence
 2,2026-01-02,opex,25,USD,1,simulation,private-ref-sim-002
 ```
 
-The included tool computes an educational cash-basis indicator, not audited profit:
+These two fictional rows leave a US$75 educational cash-basis indicator.
+The complete [practice ledger](../examples/ledger-demo.csv) is a separate
+six-row example. It produces US$500 and lists US$10,000 of simulated investment
+separately from the indicator.
+
+Run the complete example from the repository root:
 
 ```sh
 python3 scripts/ofs.py profit examples/ledger-demo.csv --simulation
