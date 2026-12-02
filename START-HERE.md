@@ -6,7 +6,7 @@ Allow 45 minutes with an adult and 45 minutes for exploration. You need a notebo
 2. Choose a format: individual with an adult, team of 2–3, or club of 4–8. Identify a club lead and a private family communication channel. This repository does not administer a central community.
 3. Record only an alias, age range, language, available hours, interests, and budget. Do not upload a home address, school, birth date, identity documents, or passwords.
 4. Read [the working agreement](docs/SAFETY.md). Start in simulation mode. The AI prepares drafts; the student explains and executes the parts they understand.
-5. Follow your platform adapter. If it does not support files, paste COACH.md and the current lesson. Do not paste the entire repository into every message.
+5. Choose paper or an assistant. For paper, use the [offline walkthrough](examples/offline-week-1.md). If you use an assistant, select one [platform adapter](adapters/README.md) and load only the coach instructions and current lesson.
 6. Complete [the first lesson](curriculum/lessons/y1-w01.md). Save a list of everyday problems, one hypothesis, and a small plan for this week.
 7. Finish with what you did, what the AI did, what you learned, and your next step.
 
