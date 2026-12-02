@@ -1049,40 +1049,40 @@
       "week": 25,
       "title": "Responsible automation: investigate",
       "concept": "Replace a repeated task with a controlled manual execution.",
-      "build": "List three assumptions, review existing evidence, and seek an alternative explanation.",
-      "test": "Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.",
+      "build": "Choose one repeated local task, such as checking whether a synthetic order form has all required fields. Complete it by hand and record the usual time, effort, and mistakes.",
+      "test": "Try a normal fictional record and one missing a field. Give each a clear expected result before considering any automation.",
       "artifact": "Prototype with a stop mechanism — hypothesis and baseline",
-      "criterion": "You measure cost and quality; it makes no calls at rest."
+      "criterion": "I can explain which step repeats, when it fails, and whether it is worth automating at all."
     },
     {
       "year": 3,
       "week": 26,
       "title": "Responsible automation: design",
       "concept": "Replace a repeated task with a controlled manual execution.",
-      "build": "Prepare the smallest useful artifact and write how you will recognize failure before testing.",
-      "test": "Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.",
+      "build": "Write a manual checklist, a reusable instruction, or a small local helper for the same task. Work on a copy of the synthetic input and save the output as a draft.",
+      "test": "Check that the task starts only when you deliberately run it. Decide who reviews a draft and how to stop if something is missing or the result is wrong.",
       "artifact": "Prototype with a stop mechanism — test version",
-      "criterion": "You measure cost and quality; it makes no calls at rest."
+      "criterion": "My design states the allowed input, expected output, manual start, and stop condition."
     },
     {
       "year": 3,
       "week": 27,
       "title": "Responsible automation: test",
       "concept": "Replace a repeated task with a controlled manual execution.",
-      "build": "Run an authorized or simulated test; also record rejections, errors, and costs.",
-      "test": "Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.",
+      "build": "Run one supervised practice session on a normal, empty, and invalid record. Record elapsed time, mistakes, and any cost for both the manual and assisted versions.",
+      "test": "Check that the invalid record produces a clear correction request and leaves the original unchanged. Close the session and check that you activated no scheduled job or subscription.",
       "artifact": "Prototype with a stop mechanism — test log",
-      "criterion": "You measure cost and quality; it makes no calls at rest."
+      "criterion": "I can show the three results, what happens on failure, and why this practice creates no calls at rest."
     },
     {
       "year": 3,
       "week": 28,
       "title": "Responsible automation: decide",
       "concept": "Replace a repeated task with a controlled manual execution.",
-      "build": "Compare results with the original criterion; choose to continue, correct, or close, and explain why.",
-      "test": "Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.",
+      "build": "Compare the results and choose to keep the manual method, revise the helper, or use it only for specific cases. Document that decision and an easy way to stop using the helper.",
+      "test": "Give the instructions and one new synthetic case to a family member. Ask them to describe the expected output and identify a safe fallback if the draft is wrong.",
       "artifact": "Prototype with a stop mechanism — memo and checkpoint",
-      "criterion": "You measure cost and quality; it makes no calls at rest."
+      "criterion": "I can defend the decision with time and quality evidence and show when the manual method is better."
     },
     {
       "year": 3,

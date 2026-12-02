@@ -226,37 +226,37 @@ Practice handing a documented task to a teammate or adult.
 
 Replace a repeated task with a controlled manual execution.
 
-- **Build:** List three assumptions, review existing evidence, and seek an alternative explanation.
-- **Test:** Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.
+- **Build:** Choose one repeated local task, such as checking whether a synthetic order form has all required fields. Complete it by hand and record the usual time, effort, and mistakes.
+- **Test:** Try a normal fictional record and one missing a field. Give each a clear expected result before considering any automation.
 - **Deliver:** Prototype with a stop mechanism — hypothesis and baseline
-- **Criterion:** You measure cost and quality; it makes no calls at rest.
+- **Criterion:** I can explain which step repeats, when it fails, and whether it is worth automating at all.
 
 ## Week 26: Responsible automation: design
 
 Replace a repeated task with a controlled manual execution.
 
-- **Build:** Prepare the smallest useful artifact and write how you will recognize failure before testing.
-- **Test:** Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.
+- **Build:** Write a manual checklist, a reusable instruction, or a small local helper for the same task. Work on a copy of the synthetic input and save the output as a draft.
+- **Test:** Check that the task starts only when you deliberately run it. Decide who reviews a draft and how to stop if something is missing or the result is wrong.
 - **Deliver:** Prototype with a stop mechanism — test version
-- **Criterion:** You measure cost and quality; it makes no calls at rest.
+- **Criterion:** My design states the allowed input, expected output, manual start, and stop condition.
 
 ## Week 27: Responsible automation: test
 
 Replace a repeated task with a controlled manual execution.
 
-- **Build:** Run an authorized or simulated test; also record rejections, errors, and costs.
-- **Test:** Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.
+- **Build:** Run one supervised practice session on a normal, empty, and invalid record. Record elapsed time, mistakes, and any cost for both the manual and assisted versions.
+- **Test:** Check that the invalid record produces a clear correction request and leaves the original unchanged. Close the session and check that you activated no scheduled job or subscription.
 - **Deliver:** Prototype with a stop mechanism — test log
-- **Criterion:** You measure cost and quality; it makes no calls at rest.
+- **Criterion:** I can show the three results, what happens on failure, and why this practice creates no calls at rest.
 
 ## Week 28: Responsible automation: decide
 
 Replace a repeated task with a controlled manual execution.
 
-- **Build:** Compare results with the original criterion; choose to continue, correct, or close, and explain why.
-- **Test:** Review with an adult or teammate: You measure cost and quality; it makes no calls at rest.
+- **Build:** Compare the results and choose to keep the manual method, revise the helper, or use it only for specific cases. Document that decision and an easy way to stop using the helper.
+- **Test:** Give the instructions and one new synthetic case to a family member. Ask them to describe the expected output and identify a safe fallback if the draft is wrong.
 - **Deliver:** Prototype with a stop mechanism — memo and checkpoint
-- **Criterion:** You measure cost and quality; it makes no calls at rest.
+- **Criterion:** I can defend the decision with time and quality evidence and show when the manual method is better.
 
 ## Week 29: Small partnerships: investigate
 
