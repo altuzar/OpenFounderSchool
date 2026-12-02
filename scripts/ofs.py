@@ -154,7 +154,8 @@ def packaged_source(name, content):
 def pack():
     folder = ROOT / 'release'
     folder.mkdir(exist_ok=True)
-    common = {str(p.relative_to(ROOT)): packaged_source(str(p.relative_to(ROOT)), p.read_bytes()) for p in package_files()}
+    common = {p.relative_to(ROOT).as_posix(): packaged_source(p.relative_to(ROOT).as_posix(), p.read_bytes())
+              for p in package_files()}
     outputs = []
     for platform in PLATFORMS:
         starter_names = ['prompts/COACH.md', 'docs/SAFETY.md', 'curriculum/OVERVIEW.md',
@@ -181,6 +182,7 @@ def pack():
             for name, content in sorted(payload.items()):
                 info = zipfile.ZipInfo(name, date_time=(2026, 10, 28, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_STORED
+                info.create_system = 3  # Unix file modes are encoded below on every host.
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, content)
         outputs.append(target)
