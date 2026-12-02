@@ -56,9 +56,13 @@ def mark_progress(alias, year, week):
     if path.is_symlink() or folder.is_symlink() or (ROOT / 'private').is_symlink():
         raise ValueError('The private path cannot contain symbolic links.')
     state = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(state, dict):
+        raise ValueError('Progress file must contain a JSON object.')
     if state.get('alias') != alias:
         raise ValueError('The progress file alias does not match.')
     completed = state.setdefault('completed', [])
+    if not isinstance(completed, list) or any(not isinstance(key, str) for key in completed):
+        raise ValueError('Progress file must contain a list of completed week keys.')
     key = f'y{year}-w{week:02d}'
     if key not in completed:
         completed.append(key)
