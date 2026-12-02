@@ -41,9 +41,11 @@ def init_student(alias):
         raise ValueError('private/ cannot be a symbolic link.')
     private_root.mkdir(exist_ok=True)
     folder = private_root / alias
+    names = ('checkpoint.md', 'family-agreement.md', 'ledger.csv', 'weekly-review.md')
+    templates = {name: (ROOT / 'templates' / name).read_bytes() for name in names}
     folder.mkdir(exist_ok=False)
-    for name in ('checkpoint.md', 'family-agreement.md', 'ledger.csv', 'weekly-review.md'):
-        (folder / name).write_bytes((ROOT / 'templates' / name).read_bytes())
+    for name, content in templates.items():
+        (folder / name).write_bytes(content)
     state = {'alias': alias, 'year': 1, 'week': 1, 'mode': 'simulation', 'completed': []}
     (folder / 'progress.json').write_text(json.dumps(state, indent=2) + '\n', encoding='utf-8')
     return folder
