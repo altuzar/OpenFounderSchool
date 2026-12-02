@@ -151,25 +151,6 @@ def packaged_source(name, content):
     return content
 
 
-def archive_checksums(paths):
-    return ''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in paths)
-
-
-def check_release_checksums():
-    folder = ROOT / 'release'
-    paths = [folder / f'openfounderschool-{platform}.zip' for platform in PLATFORMS]
-    index = folder / 'SHA256SUMS'
-    if not index.exists() and not any(path.exists() for path in paths):
-        return []  # No release has been packaged yet.
-    missing = [f'Missing release file: {path.relative_to(ROOT).as_posix()}'
-               for path in [index, *paths] if not path.is_file()]
-    if missing:
-        return missing
-    if index.read_text(encoding='utf-8') != archive_checksums(paths):
-        return ['Outdated archive checksums: release/SHA256SUMS']
-    return []
-
-
 def pack():
     folder = ROOT / 'release'
     folder.mkdir(exist_ok=True)
@@ -262,6 +243,25 @@ def check():
                             errors.append(f'Broken link inside {platform}: {name} -> {raw}')
     errors.extend(check_release_checksums())
     return errors
+
+
+def archive_checksums(paths):
+    return ''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in paths)
+
+
+def check_release_checksums():
+    folder = ROOT / 'release'
+    paths = [folder / f'openfounderschool-{platform}.zip' for platform in PLATFORMS]
+    index = folder / 'SHA256SUMS'
+    if not index.exists() and not any(path.exists() for path in paths):
+        return []  # No release has been packaged yet.
+    missing = [f'Missing release file: {path.relative_to(ROOT).as_posix()}'
+               for path in [index, *paths] if not path.is_file()]
+    if missing:
+        return missing
+    if index.read_text(encoding='utf-8') != archive_checksums(paths):
+        return ['Outdated archive checksums: release/SHA256SUMS']
+    return []
 
 
 def main():
