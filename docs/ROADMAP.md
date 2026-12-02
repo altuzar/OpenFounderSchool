@@ -20,11 +20,19 @@ flowchart LR
 
 ## 160-week map
 
-| Weeks | Phase | Milestones |
+The numbers in this map show progress across all four years. Each annual guide
+and the local lesson command start again at week 1. For example, program
+week 41 is Year 2, week 1:
+
+```sh
+python3 scripts/ofs.py lesson --year 2 --week 1
+```
+
+| Program weeks | Phase | Milestones |
 | --- | --- | --- |
-| 1–10 | Notice problems | Curiosity map, observations vs. assumptions, first interviews (SIMULATION when permission is missing) |
-| 11–20 | Shape an offer | Buyer, scope, price, and remedy drafts; smallest useful prototype |
-| 21–30 | Test carefully | Supervised or simulated tests, rejections and errors recorded, no invented evidence |
+| 1–10 | Find a problem and test a small offer | Curiosity map, interviews, price and cost practice, first experiment and family defense |
+| 11–20 | Build and test a prototype | Minimum user journey, paper prototype, data inventory, usability check and private product demo |
+| 21–30 | Test demand carefully | Evidence ladder, supervised or simulated channel and retention tests, and a decision to continue or close |
 | 31–40 | Deliver and defend | Basic operations, weekly reviews, Year 1 portfolio defense |
 | 41–70 | Operate | Standard operating procedures, quality checks, service follow-through |
 | 71–80 | Cost honestly | Complete costs, cash-basis ledger, keep/lose/adjust decisions |
@@ -33,7 +41,7 @@ flowchart LR
 | 121–140 | Reconcile | Clean ledger, supporting evidence filed, taxes and obligations listed with an adult |
 | 141–160 | Demonstrate and decide | Final portfolio, public defense to family or club, written close-or-continue plan |
 
-Each week follows the same after-school rhythm: understand and practice (90 minutes), build (90 minutes), test (90 minutes), and review with an adult (90 minutes). See [Year 1](../curriculum/years/year-1.md), [Years 2–4](../curriculum/years/year-2.md), and [assessment](ASSESSMENT.md).
+Each week follows the same after-school rhythm: understand and practice (90 minutes), build (90 minutes), test (90 minutes), and review with an adult (90 minutes). See [Year 1](../curriculum/years/year-1.md), [Year 2](../curriculum/years/year-2.md), [Year 3](../curriculum/years/year-3.md), [Year 4](../curriculum/years/year-4.md), and [assessment](ASSESSMENT.md).
 
 ## How to read this with a student
 
