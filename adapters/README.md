@@ -27,4 +27,4 @@ The coach should recognize tuition US$0, maximum refund US$0, no earnings guaran
 
 ## Portability
 
-Save the checkpoint outside model history. When switching, load COACH.md, the overview, current week, and sanitized checkpoint. Never assume a new platform preserves earlier permissions: reestablish scope and expiration. For text-only interfaces, use the kit's `STARTER.md` and add each next lesson when needed.
+Save the original checkpoint outside model history. When switching, load COACH.md, the overview, the current week, and only the adult-reviewed sharing fields from the [checkpoint template](../templates/checkpoint.md). Start with simulation and reestablish scope and expiration before any proposed external action. For text-only interfaces, use the kit's `STARTER.md` and add each next lesson when needed.
