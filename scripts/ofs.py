@@ -184,7 +184,7 @@ def pack():
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, content)
         outputs.append(target)
-    (folder / 'SHA256SUMS').write_text(''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in outputs), encoding='utf-8')
+    (folder / 'SHA256SUMS').write_text(archive_checksums(outputs), encoding='utf-8')
     return outputs
 
 
@@ -241,7 +241,27 @@ def check():
                         resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), target_path))
                         if target_path and resolved not in archive.namelist():
                             errors.append(f'Broken link inside {platform}: {name} -> {raw}')
+    errors.extend(check_release_checksums())
     return errors
+
+
+def archive_checksums(paths):
+    return ''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in paths)
+
+
+def check_release_checksums():
+    folder = ROOT / 'release'
+    paths = [folder / f'openfounderschool-{platform}.zip' for platform in PLATFORMS]
+    index = folder / 'SHA256SUMS'
+    if not index.exists() and not any(path.exists() for path in paths):
+        return []  # No release has been packaged yet.
+    missing = [f'Missing release file: {path.relative_to(ROOT).as_posix()}'
+               for path in [index, *paths] if not path.is_file()]
+    if missing:
+        return missing
+    if index.read_text(encoding='utf-8') != archive_checksums(paths):
+        return ['Outdated archive checksums: release/SHA256SUMS']
+    return []
 
 
 def main():
