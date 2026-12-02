@@ -39,4 +39,4 @@ If there is exhaustion, anxiety about numbers, hidden spending, declining school
 
 ## Changing platforms
 
-Export only the checkpoint and necessary evidence with minimized data. Check what the previous provider retains and how to manage its history. Do not assume deleting a local folder deletes remote conversations or backups. Try the new platform with a simulation before using business information.
+Make a separate copy using the sharing fields in the [checkpoint template](../templates/checkpoint.md). Have the student show you the exact text before uploading. Keep the original checkpoint, permission records, and sensitive evidence in the local private folder. Check what the previous provider retains and how to manage its history. Do not assume deleting a local folder deletes remote conversations or backups. Try the new platform with a simulation before using business information.
