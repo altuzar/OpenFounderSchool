@@ -15,4 +15,11 @@ jobs:
       - run: python scripts/render_curriculum.py
       - run: python scripts/ofs.py pack
       - run: python scripts/ofs.py check
-      - run: git diff --exit-code
+      - name: Verify generated files are tracked and up to date
+        run: |
+          git diff --exit-code
+          untracked=$(git ls-files --others --exclude-standard -- curriculum/lessons curriculum/years release)
+          if [ -n "$untracked" ]; then
+            printf 'Generated files missing from Git:\n%s\n' "$untracked" >&2
+            exit 1
+          fi
