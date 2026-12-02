@@ -151,27 +151,32 @@ def packaged_source(name, content):
     return content
 
 
+def kit_payload(common, platform):
+    starter_names = ['prompts/COACH.md', 'docs/SAFETY.md', 'curriculum/OVERVIEW.md',
+                     'docs/ASSESSMENT.md', 'mentors/roles.md', 'curriculum/lessons/y1-w01.md']
+    starter = '# OpenFounderSchool — starter kit\n\n'
+    starter += 'Original material. Tuition and maximum refund US$0; no earnings guarantee. '
+    starter += 'Initial mode: SIMULATION. Load further units only when needed.\n\n'
+    for name in starter_names:
+        # Embedded files have different relative-link bases. Use plain canonical paths.
+        content = common[name].decode('utf-8')
+        content = re.sub(r'\[([^\]]+)\]\((?!https?://|#)([^)]+)\)', r'\1', content)
+        starter += f'\n\n---\n\n## File: {name}\n\n' + content
+    payload = dict(common)
+    payload['STARTER.md'] = starter.encode('utf-8')
+    setup = common[f'adapters/{platform}.md'].decode('utf-8')
+    setup = re.sub(r'\[([^\]]+)\]\((?!https?://|#)([^)]+)\)', r'\1', setup)
+    payload['SETUP.md'] = setup.encode('utf-8')
+    return payload
+
+
 def pack():
     folder = ROOT / 'release'
     folder.mkdir(exist_ok=True)
     common = {str(p.relative_to(ROOT)): packaged_source(str(p.relative_to(ROOT)), p.read_bytes()) for p in package_files()}
     outputs = []
     for platform in PLATFORMS:
-        starter_names = ['prompts/COACH.md', 'docs/SAFETY.md', 'curriculum/OVERVIEW.md',
-                         'docs/ASSESSMENT.md', 'mentors/roles.md', 'curriculum/lessons/y1-w01.md']
-        starter = '# OpenFounderSchool — starter kit\n\n'
-        starter += 'Original material. Tuition and maximum refund US$0; no earnings guarantee. '
-        starter += 'Initial mode: SIMULATION. Load further units only when needed.\n\n'
-        for name in starter_names:
-            # Embedded files have different relative-link bases. Use plain canonical paths.
-            content = common[name].decode('utf-8')
-            content = re.sub(r'\[([^\]]+)\]\((?!https?://|#)([^)]+)\)', r'\1', content)
-            starter += f'\n\n---\n\n## File: {name}\n\n' + content
-        payload = dict(common)
-        payload['STARTER.md'] = starter.encode('utf-8')
-        setup = common[f'adapters/{platform}.md'].decode('utf-8')
-        setup = re.sub(r'\[([^\]]+)\]\((?!https?://|#)([^)]+)\)', r'\1', setup)
-        payload['SETUP.md'] = setup.encode('utf-8')
+        payload = kit_payload(common, platform)
         manifest = {'version': '0.2.0', 'platform': platform, 'date': '2026-10-28',
                     'files': {name: hashlib.sha256(content).hexdigest() for name, content in sorted(payload.items())}}
         payload['MANIFEST.json'] = (json.dumps(manifest, indent=2) + '\n').encode('utf-8')
@@ -215,24 +220,34 @@ def check():
             target = raw.split('#', 1)[0]
             if target and not (path.parent / target).exists():
                 errors.append(f'Broken local link: {path.relative_to(ROOT)} -> {target}')
+    common = None
     for platform in PLATFORMS:
         target = ROOT / f'release/openfounderschool-{platform}.zip'
         if not target.exists():
             continue  # Initial source checkout can be validated before packaging.
+        if common is None:
+            common = {str(p.relative_to(ROOT)): packaged_source(str(p.relative_to(ROOT)), p.read_bytes())
+                      for p in package_files()}
+        payload = kit_payload(common, platform)
         with zipfile.ZipFile(target) as archive:
             manifest = json.loads(archive.read('MANIFEST.json'))
-            if set(archive.namelist()) != set(manifest['files']) | {'MANIFEST.json'}:
+            names = archive.namelist()
+            expected_names = set(payload) | {'MANIFEST.json'}
+            if (len(names) != len(expected_names) or set(names) != expected_names
+                    or set(manifest['files']) != set(payload)):
                 errors.append(f'Invalid package inventory: {platform}')
             for name, digest in manifest['files'].items():
                 if name.startswith('/') or '..' in Path(name).parts or 'private' in Path(name).parts:
                     errors.append(f'Unsafe package path: {name}')
-                if hashlib.sha256(archive.read(name)).hexdigest() != digest:
+                if name not in names:
+                    continue  # Already reported as an inventory mismatch.
+                content = archive.read(name)
+                if hashlib.sha256(content).hexdigest() != digest:
                     errors.append(f'Invalid checksum: {name}')
-                source = ROOT / name
-                if name not in ('STARTER.md', 'SETUP.md') and (not source.is_file() or packaged_source(name, source.read_bytes()) != archive.read(name)):
+                if name in payload and payload[name] != content:
                     errors.append(f'Outdated package: {platform}/{name}')
                 if name.endswith('.md'):
-                    for raw in re.findall(r'\[[^\]]*\]\(([^)]+)\)', archive.read(name).decode('utf-8')):
+                    for raw in re.findall(r'\[[^\]]*\]\(([^)]+)\)', content.decode('utf-8')):
                         if raw.startswith(('https://', 'http://', 'mailto:', '#')):
                             continue
                         target_path = raw.split('#', 1)[0]
