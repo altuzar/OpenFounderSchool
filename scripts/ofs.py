@@ -79,6 +79,21 @@ def number(value, label, positive=False):
     return result
 
 
+def ledger_rows(stream):
+    reader = csv.reader(stream, strict=True)
+    try:
+        if next(reader, None) != list(FIELDS):
+            raise ValueError('Invalid header: use templates/ledger.csv exactly.')
+        for values in reader:
+            if not values:  # Blank lines are not ledger records.
+                continue
+            if len(values) != len(FIELDS):
+                raise ValueError(f'Row {reader.line_num}: incorrect number of columns.')
+            yield reader.line_num, dict(zip(FIELDS, values))
+    except csv.Error as exc:
+        raise ValueError(f'Invalid CSV near line {reader.line_num}: {exc}.') from None
+
+
 def cash_indicator(path, simulation=False, share='1'):
     share_value = number(share, 'participation', positive=True)
     if share_value > 1:
@@ -88,12 +103,7 @@ def cash_indicator(path, simulation=False, share='1'):
     ids = set()
     mode = 'simulation' if simulation else 'real'
     with Path(path).open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.DictReader(stream)
-        if reader.fieldnames != list(FIELDS):
-            raise ValueError('Invalid header: use templates/ledger.csv exactly.')
-        for index, row in enumerate(reader, 2):
-            if None in row or any(row.get(key) is None for key in FIELDS):
-                raise ValueError(f'Row {index}: incorrect number of columns.')
+        for index, row in ledger_rows(stream):
             row = {key: value.strip() for key, value in row.items()}
             ident = row['id']
             if not ident or ident in ids:
