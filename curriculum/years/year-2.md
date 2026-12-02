@@ -226,37 +226,37 @@ Define three common errors and a check before delivery.
 
 Reconcile one month of cash-basis records with anonymized private supporting evidence.
 
-- **Build:** List three assumptions, review existing evidence, and seek an alternative explanation.
-- **Test:** Review with an adult or teammate: You explain missing entries and do not present the close as audited.
+- **Build:** Copy the fictional examples/ledger-demo.csv to your private folder, or draw its six rows on paper. Label the working copy SIMULATION. Sort the rows into receipts, deductions, and financing.
+- **Test:** Predict the cash-basis indicator before using the tool. Subtract the four deductions from the sales receipts, and trace each amount back to its fictional reference.
 - **Deliver:** Educational monthly close — hypothesis and baseline
-- **Criterion:** You explain missing entries and do not present the close as audited.
+- **Criterion:** I can reproduce the US$500 simulated indicator and explain why the US$10,000 investment is separate.
 
 ## Week 26: Complete records: design
 
 Reconcile one month of cash-basis records with anonymized private supporting evidence.
 
-- **Build:** Prepare the smallest useful artifact and write how you will recognize failure before testing.
-- **Test:** Review with an adult or teammate: You explain missing entries and do not present the close as audited.
+- **Build:** Write a closing checklist with four columns: row ID, document reference, purpose, and checked or missing. Add a line for currency, mode, and expenses still to verify.
+- **Test:** In a separate simulation copy, remove the fictional tools expense. Apply the checklist against the original references and record which cost the edited copy no longer includes.
 - **Deliver:** Educational monthly close — test version
-- **Criterion:** You explain missing entries and do not present the close as audited.
+- **Criterion:** My review detects the missing US$100 cost and leaves the incomplete result marked provisional.
 
 ## Week 27: Complete records: test
 
 Reconcile one month of cash-basis records with anonymized private supporting evidence.
 
-- **Build:** Run an authorized or simulated test; also record rejections, errors, and costs.
-- **Test:** Review with an adult or teammate: You explain missing entries and do not present the close as audited.
+- **Build:** Run the checklist on a fresh copy. Try a duplicate row in a separate practice copy, then reconcile a clean copy by hand or with the optional local profit command.
+- **Test:** Show how the local command rejects the duplicate, or mark the duplicated ID in a paper table. Compare the clean total with the US$500 answer and explain any difference.
 - **Deliver:** Educational monthly close — test log
-- **Criterion:** You explain missing entries and do not present the close as audited.
+- **Criterion:** I can identify the duplicate without counting it twice, explain the corrected result, and keep all practice rows in SIMULATION.
 
 ## Week 28: Complete records: decide
 
 Reconcile one month of cash-basis records with anonymized private supporting evidence.
 
-- **Build:** Compare results with the original criterion; choose to continue, correct, or close, and explain why.
-- **Test:** Review with an adult or teammate: You explain missing entries and do not present the close as audited.
+- **Build:** Write a short closing summary with a period, currency, supported amount, excluded financing, and open questions. Keep the source references in your private folder.
+- **Test:** Ask an adult or teammate to select one deduction and reproduce it from the fictional references. If a cost remains missing, name the follow-up and keep the total provisional.
 - **Deliver:** Educational monthly close — memo and checkpoint
-- **Criterion:** You explain missing entries and do not present the close as audited.
+- **Criterion:** A reviewer can follow a row to its source and tell which figures are supported and which still need work.
 
 ## Week 29: Service and refunds: investigate
 
