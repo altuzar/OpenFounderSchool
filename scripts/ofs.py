@@ -226,7 +226,7 @@ def check():
         if not target.exists():
             continue  # Initial source checkout can be validated before packaging.
         if common is None:
-            common = {str(p.relative_to(ROOT)): packaged_source(str(p.relative_to(ROOT)), p.read_bytes())
+            common = {p.relative_to(ROOT).as_posix(): packaged_source(p.relative_to(ROOT).as_posix(), p.read_bytes())
                       for p in package_files()}
         payload = kit_payload(common, platform)
         with zipfile.ZipFile(target) as archive:
